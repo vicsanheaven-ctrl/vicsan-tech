@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vicsan Tech — Ecosistema de Soluciones Digitales</title>
+  <style>
+    :root {
+      --bg: #060a14;
+      --bg-soft: #0d1526;
+      --card: rgba(17, 25, 44, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --success: #22c55e;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(99, 102, 241, 0.16), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(6, 10, 20, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #060a14;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
+    }
+
+    .brand span {
+      background: linear-gradient(90deg, #fff, #7dd3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    nav a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-wa:hover { background: #15803d; }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 46px 0 36px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.3rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      max-width: 820px;
+      margin: 0 auto 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 660px;
+      margin: 0 auto 28px;
+      font-size: 1.05rem;
+    }
+
+    /* MASTER LOOP PLAYER */
+    .reel-shell {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      text-align: left;
+    }
+
+    .reel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .now-playing {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 12px var(--success);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--accent-2);
+      color: #fff;
+    }
+
+    .video-stage {
+      position: relative;
+      background: #020409;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      max-height: 560px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .video-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .video-overlay-bar {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(6, 10, 20, 0.78);
+      backdrop-filter: blur(10px);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .video-error {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: rgba(6, 10, 20, 0.92);
+      color: var(--muted);
+      gap: 10px;
+    }
+
+    .reel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .playlist-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 2px 4px;
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* SECTIONS */
+    section { padding: 48px 0; }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p { color: var(--muted); max-width: 560px; }
+
+    /* APPS GRID */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .app-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .app-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.16);
+      color: #c7d2fe;
+    }
+
+    .app-card h3 {
+      font-size: 1.32rem;
+      margin-bottom: 6px;
+    }
+
+    .app-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .video-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* APK BANNER */
+    .apk-box {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 27, 75, 0.85));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 24px;
+      padding: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .apk-info { max-width: 680px; }
+    .apk-info h2 { font-size: 1.7rem; margin: 8px 0; }
+    .apk-info p { color: var(--muted); }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 15, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #0c1324;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 920px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .modal-video-wrap {
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+    }
+
+    .modal-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .modal-bullets {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin: 14px 0 22px;
+    }
+
+    .modal-bullets li {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .modal-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* FOOTER & FLOATING WA */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 24px;
+    }
+
+    .wa-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      background: #16a34a;
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(22, 163, 74, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wa-float:hover { background: #15803d; transform: scale(1.03); }
+
+    @media (max-width: 640px) {
+      nav { display: none; }
+      .card-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <div class="brand-logo">VT</div>
+        <span>Vicsan Tech</span>
+      </a>
+      <nav>
+        <a href="#showreel">Video Continuo</a>
+        <a href="#apps">Nuestras Apps</a>
+        <a href="#apk">Nexo Sync APK</a>
+      </nav>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="enterFairMode()">📺 Modo Feria</button>
+        <a class="btn btn-wa" href="https://wa.me/573143956205?text=Hola%20Vicsan%20Tech,%20vi%20sus%20apps%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO + REPRODUCTOR MAESTRO EN BUCLE -->
+    <section class="hero" id="showreel">
+      <div class="pill">🚀 Software práctico para negocios reales</div>
+      <h1>Tecnología simple que ordena, automatiza y hace crecer tu negocio</h1>
+      <p>Explora nuestro ecosistema de aplicaciones listas para usar. Mira la presentación continua o entra a cada app para ver su video de manejo y probarla en vivo.</p>
+
+      <div class="reel-shell" id="reelContainer">
+        <div class="reel-top">
+          <div class="now-playing">
+            <span class="live-dot"></span>
+            <strong id="nowTitle">Cargando presentación...</strong>
+            <span id="nowBadge" class="tag">Promo</span>
+          </div>
+          <div class="mode-switch">
+            <button class="mode-btn active" id="btnModePromos" onclick="setPlaylistMode('promos')">Solo Promos</button>
+            <button class="mode-btn" id="btnModeAll" onclick="setPlaylistMode('all')">Todos (Promo + Manejo)</button>
+          </div>
+        </div>
+
+        <div class="video-stage" id="videoStage">
+          <video id="masterVideo" autoplay muted playsinline></video>
+
+          <div class="video-error" id="videoError">
+            <strong style="color:#fff;">No se encontró el archivo de video</strong>
+            <span id="videoErrorPath">Verifica que tus videos estén dentro de la carpeta /videos/</span>
+            <button class="btn btn-primary" onclick="nextVideo()">Saltar al siguiente video →</button>
+          </div>
+
+          <div class="video-overlay-bar">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span id="overlayAppName" style="font-weight:700;">Vicsan Tech</span>
+              <span id="overlayCounter" style="color:var(--muted); font-size:0.85rem;">1 / 7</span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-outline" style="padding:7px 12px; font-size:0.82rem;" onclick="openCurrentAppModal()">Ver info y tutorial</button>
+              <a id="overlayDirectLink" class="btn btn-primary" style="padding:7px 12px; font-size:0.82rem;" href="#" target="_blank">Abrir App ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="reel-controls">
+          <div class="ctrl-group">
+            <button class="btn btn-outline" onclick="prevVideo()">⏮ Anterior</button>
+            <button class="btn btn-outline" id="btnPlayPause" onclick="togglePlay()">⏸ Pausar</button>
+            <button class="btn btn-outline" onclick="nextVideo()">Siguiente ⏭</button>
+          </div>
+          <div class="ctrl-group">
+            <button class="btn btn-outline" id="btnMute" onclick="toggleMute()">🔇 Activar Sonido</button>
+            <button class="btn btn-primary" onclick="enterFairMode()">📺 Pantalla Completa (Feria)</button>
+          </div>
+        </div>
+
+        <div class="playlist-strip" id="playlistStrip"></div>
+      </div>
+    </section>
+
+    <!-- GRID DE APPS -->
+    <section id="apps">
+      <div class="section-head">
+        <div>
+          <h2>Ecosistema Vicsan Tech</h2>
+          <p>Haz clic en cualquier aplicación para ver su video promocional, su explicación de uso y abrir su enlace directo.</p>
+        </div>
+      </div>
+
+      <div class="apps-grid" id="appsGrid"></div>
+    </section>
+
+    <!-- NEXO SYNC APK -->
+    <section id="apk">
+      <div class="apk-box">
+        <div class="apk-info">
+          <span class="tag">Android • Herramienta Puente</span>
+          <h2>Nexo Sync (APK Oficial)</h2>
+          <p>Aplicación Android diseñada para conectar notificaciones bancarias en tiempo real con nuestro router central y sincronizarlas automáticamente con tus microapps como AvisoPago y AlDía, sin compartir contraseñas bancarias.</p>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <!-- EN EL PASO 4 REEMPLAZAMOS ESTE ENLACE POR EL LINK DIRECTO DEL .APK -->
+          <a class="btn btn-primary" href="https://wa.me/573143956205?text=Hola%20Vicsan%20Tech,%20necesito%20el%20archivo%20APK%20de%20Nexo%20Sync" target="_blank">
+            📲 Solicitar / Descargar APK
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Vicsan Tech</strong> — Soluciones digitales prácticas para emprendedores y negocios en crecimiento.</p>
+    <p style="margin-top:6px;">Contacto directo: +57 314 395 6205</p>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <a class="wa-float" href="https://wa.me/573143956205?text=Hola%20Vicsan%20Tech,%20quiero%20informaci%C3%B3n%20sobre%20sus%20aplicaciones" target="_blank">
+    💬 Escribir por WhatsApp
+  </a>
+
+  <!-- MODAL INTERNO POR APP -->
+  <div class="modal-backdrop" id="appModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="tag" id="modalCategory">Categoría</span>
+          <h2 id="modalTitle" style="margin-top:6px;">Nombre App</h2>
+          <p id="modalDesc" style="color:var(--muted); margin-top:4px;"></p>
+        </div>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+
+      <div class="modal-tabs" id="modalTabs"></div>
+
+      <div class="modal-video-wrap" id="modalVideoWrap">
+        <video id="modalVideo" controls playsinline></video>
+      </div>
+
+      <ul class="modal-bullets" id="modalBullets"></ul>
+
+      <div class="modal-links" id="modalLinks"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN CENTRAL DE APPS Y VIDEOS (FÁCIL DE ACTUALIZAR)
+    // =========================================================================
+    const WHATSAPP = "573143956205";
+
+    const APPS = [
+      {
+        id: "avisopago",
+        name: "AvisoPago",
+        icon: "🔊",
+        category: "Pagos y Comercios",
+        shortDesc: "Anuncia en voz alta cada transferencia real de Nequi, Daviplata o Bancolombia para evitar comprobantes falsos.",
+        bullets: [
+          "Confirma pagos reales al instante por voz sin revisar el celular del dueño.",
+          "Ideal para tiendas, restaurantes, cafeterías y puntos de venta.",
+          "No requiere datáfonos ni compartir claves bancarias."
+        ],
+        videos: [
+          { label: "Video Promo", type: "promo", src: "videos/alertapagos.mp4" },
+          { label: "Cómo Funciona", type: "manejo", src: "videos/alertapagos1.mp4" }
+        ],
+        links: [
+          { label: "Ver Landing AvisoPago ↗", url: "https://vicsanheaven-ctrl.github.io/m07-alerta-pagos/landing.html", primary: true },
+          { label: "Ver Demo / Planes", url: "https://vicsanheaven-ctrl.github.io/m07-alerta-pagos/pagar.html?tienda=demo", primary: false }
+        ]
+      },
+      {
+        id: "aldia",
+        name: "AlDía",
+        icon: "💳",
+        category: "Finanzas Personales",
+        shortDesc: "Control claro y rápido de tus ingresos y gastos diarios desde el celular sin hojas de cálculo complicadas.",
+        bullets: [
+          "Registra entradas y salidas de dinero en segundos.",
+          "Visualiza tu balance real al instante desde cualquier dispositivo.",
+          "Funciona directo en el navegador como app ligera."
+        ],
+        videos: [
+          { label: "Video Promo", type: "promo", src: "videos/aldia.mp4" },
+          { label: "Cómo Funciona", type: "manejo", src: "videos/aldia1.mp4" }
+        ],
+        links: [
+          { label: "Abrir AlDía ↗", url: "https://aldia-one.vercel.app", primary: true },
+          { label: "Suscribirme (Wompi)", url: "https://checkout.wompi.co/l/0KvpFE", primary: false }
+        ]
+      },
+      {
+        id: "modistapp",
+        name: "ModistApp",
+        icon: "🧵",
+        category: "Talleres y Modistería",
+        shortDesc: "Organiza órdenes de confección y arreglos, y avisa al cliente por WhatsApp con su número de orden cuando esté listo.",
+        bullets: [
+          "Control total de prendas recibidas, fechas de entrega y abonos.",
+          "Envía mensaje automático de WhatsApp con el número de orden lista.",
+          "Elimina cuadernos perdidos y confusiones en el taller."
+        ],
+        videos: [
+          { label: "Video Promo", type: "promo", src: "videos/modistapp.mp4" },
+          { label: "Cómo Funciona", type: "manejo", src: "videos/modistapp1.mp4" }
+        ],
+        links: [
+          { label: "Abrir ModistApp ↗", url: "https://script.google.com/macros/s/AKfycbwRpW26KrUd73STn67q2GQB4Z_qF1xQeDhwCS3XXtySmrIrSykJ0AHTtmGY3J1qUlsebA/exec", primary: true }
+        ]
+      },
+      {
+        id: "nailsflow",
+        name: "NailsFlow",
+        icon: "💅",
+        category: "Spa de Uñas y Belleza",
+        shortDesc: "Agenda inteligente y gestión para spas de uñas y profesionales independientes con vista exclusiva para clientes.",
+        bullets: [
+          "Modo Spa (varios especialistas) y Modo Independiente (a domicilio o estudio).",
+          "Cálculo automático de horarios para manicure, pedicure, cejas y pestañas.",
+          "Experiencia profesional de reserva para tus clientes."
+        ],
+        videos: [
+          { label: "Modo Spa", type: "promo", src: "videos/nailsflow-spa.webm" },
+          { label: "Modo Independiente", type: "promo", src: "videos/nailsflow-independiente.webm" },
+          { label: "Vista Cliente", type: "manejo", src: "videos/nailsflow-cliente.webm" }
+        ],
+        links: [
+          { label: "Ver Landing NailsFlow ↗", url: "https://vicsanheaven-ctrl.github.io/nailsflow/", primary: true },
+          { label: "Probar Demo Interactiva", url: "https://vicsanheaven-ctrl.github.io/nailsflow/app.html?negocio=demo", primary: false }
+        ]
+      },
+      {
+        id: "futbarber",
+        name: "Futbarber",
+        icon: "💈",
+        category: "Barberías",
+        shortDesc: "Sistema moderno de agenda, control de servicios y presencia digital diseñado especialmente para barberías.",
+        bullets: [
+          "Organiza turnos de barberos sin cruces ni tiempos muertos.",
+          "Mejora la imagen profesional de tu barbería frente a los clientes.",
+          "Acceso rápido desde celular o computador."
+        ],
+        videos: [
+          { label: "Video Promo", type: "promo", src: "videos/futbarber.mp4" }
+        ],
+        links: [
+          { label: "Abrir Futbarber ↗", url: "https://barberia-app-liart-alpha.vercel.app/", primary: true },
+          { label: "Ver Video Anuncio Web", url: "https://barberia-app-liart-alpha.vercel.app/video-anuncio.html", primary: false }
+        ]
+      },
+      {
+        id: "coachfitpro",
+        name: "CoachFitPRO",
+        icon: "🏋️",
+        category: "Gimnasios y Fitness",
+        shortDesc: "Asistente inteligente de entrenamiento para gimnasios con rutinas guiadas paso a paso por cliente.",
+        bullets: [
+          "Guía cada ejercicio paso a paso con catálogo visual claro.",
+          "Ideal para gimnasios que quieren dar seguimiento moderno a sus usuarios.",
+          "Adaptable a diferentes modos de entrenamiento y niveles."
+        ],
+        videos: [],
+        links: [
+          { label: "Abrir CoachFitPRO ↗", url: "https://vicsanheaven-ctrl.github.io/m05-coachfitpro/index.html", primary: true }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // LÓGICA DEL REPRODUCTOR MAESTRO EN BUCLE INFINITO
+    // =========================================================================
+    let playlistMode = "promos";
+    let playlist = [];
+    let currentIndex = 0;
+
+    const masterVideo = document.getElementById("masterVideo");
+    const videoError = document.getElementById("videoError");
+    const videoErrorPath = document.getElementById("videoErrorPath");
+    const nowTitle = document.getElementById("nowTitle");
+    const nowBadge = document.getElementById("nowBadge");
+    const overlayAppName = document.getElementById("overlayAppName");
+    const overlayCounter = document.getElementById("overlayCounter");
+    const overlayDirectLink = document.getElementById("overlayDirectLink");
+    const playlistStrip = document.getElementById("playlistStrip");
+    const btnPlayPause = document.getElementById("btnPlayPause");
+    const btnMute = document.getElementById("btnMute");
+
+    function buildPlaylist() {
+      playlist = [];
+      APPS.forEach(app => {
+        app.videos.forEach(v => {
+          if (playlistMode === "all" || v.type === "promo") {
+            playlist.push({
+              appId: app.id,
+              appName: app.name,
+              appUrl: app.links[0].url,
+              label: v.label,
+              src: v.src
+            });
+          }
+        });
+      });
+      currentIndex = 0;
+      renderPlaylistChips();
+      loadTrack(0);
+    }
+
+    function setPlaylistMode(mode) {
+      playlistMode = mode;
+      document.getElementById("btnModePromos").classList.toggle("active", mode === "promos");
+      document.getElementById("btnModeAll").classList.toggle("active", mode === "all");
+      buildPlaylist();
+    }
+
+    function renderPlaylistChips() {
+      playlistStrip.innerHTML = playlist.map((item, idx) => `
+        <button class="chip ${idx === currentIndex ? 'active' : ''}" onclick="loadTrack(${idx})">
+          ${idx + 1}. ${item.appName} · ${item.label}
+        </button>
+      `).join("");
+    }
+
+    function loadTrack(index) {
+      if (!playlist.length) return;
+      currentIndex = (index + playlist.length) % playlist.length;
+      const item = playlist[currentIndex];
+
+      videoError.style.display = "none";
+      masterVideo.src = item.src;
+      masterVideo.play().catch(() => {});
+
+      nowTitle.textContent = `${item.appName} — ${item.label}`;
+      nowBadge.textContent = `Video ${currentIndex + 1} de ${playlist.length}`;
+      overlayAppName.textContent = item.appName;
+      overlayCounter.textContent = `${currentIndex + 1} / ${playlist.length}`;
+      overlayDirectLink.href = item.appUrl;
+      btnPlayPause.textContent = "⏸ Pausar";
+
+      renderPlaylistChips();
+    }
+
+    masterVideo.addEventListener("ended", () => nextVideo());
+    masterVideo.addEventListener("error", () => {
+      const item = playlist[currentIndex];
+      videoErrorPath.textContent = `No se encontró: ${item ? item.src : ''}. Verifica la carpeta /videos/.`;
+      videoError.style.display = "flex";
+    });
+
+    function nextVideo() { loadTrack(currentIndex + 1); }
+    function prevVideo() { loadTrack(currentIndex - 1); }
+
+    function togglePlay() {
+      if (masterVideo.paused) {
+        masterVideo.play();
+        btnPlayPause.textContent = "⏸ Pausar";
+      } else {
+        masterVideo.pause();
+        btnPlayPause.textContent = "▶ Reproducir";
+      }
+    }
+
+    function toggleMute() {
+      masterVideo.muted = !masterVideo.muted;
+      btnMute.textContent = masterVideo.muted ? "🔇 Activar Sonido" : "🔊 Silenciar";
+    }
+
+    function enterFairMode() {
+      const stage = document.getElementById("videoStage");
+      if (stage.requestFullscreen) {
+        stage.requestFullscreen();
+      } else if (masterVideo.webkitEnterFullscreen) {
+        masterVideo.webkitEnterFullscreen();
+      }
+    }
+
+    function openCurrentAppModal() {
+      if (playlist[currentIndex]) {
+        openAppModal(playlist[currentIndex].appId);
+      }
+    }
+
+    // =========================================================================
+    // RENDER DE TARJETAS DE APPS
+    // =========================================================================
+    function renderApps() {
+      const grid = document.getElementById("appsGrid");
+      grid.innerHTML = APPS.map(app => `
+        <article class="app-card">
+          <div>
+            <div class="card-top">
+              <div class="app-icon">${app.icon}</div>
+              <span class="tag">${app.category}</span>
+            </div>
+            <h3>${app.name}</h3>
+            <p>${app.shortDesc}</p>
+            <div class="video-count">
+              🎬 ${app.videos.length > 0 ? `${app.videos.length} video(s) disponibles` : 'Demo interactiva en vivo'}
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary" onclick="openAppModal('${app.id}')">Ver Videos y Uso</button>
+            <a class="btn btn-outline" href="${app.links[0].url}" target="_blank">Abrir App ↗</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // =========================================================================
+    // MODAL INTERNO POR APP
+    // =========================================================================
+    const appModal = document.getElementById("appModal");
+    const modalVideo = document.getElementById("modalVideo");
+    const modalVideoWrap = document.getElementById("modalVideoWrap");
+
+    function openAppModal(appId) {
+      const app = APPS.find(a => a.id === appId);
+      if (!app) return;
+
+      // Pausa el bucle de fondo mientras el cliente ve el detalle
+      masterVideo.pause();
+      btnPlayPause.textContent = "▶ Reproducir";
+
+      document.getElementById("modalCategory").textContent = app.category;
+      document.getElementById("modalTitle").textContent = `${app.icon} ${app.name}`;
+      document.getElementById("modalDesc").textContent = app.shortDesc;
+
+      // Bullets
+      document.getElementById("modalBullets").innerHTML = app.bullets
+        .map(b => `<li>✔ ${b}</li>`).join("");
+
+      // Tabs de videos
+      const tabsEl = document.getElementById("modalTabs");
+      if (app.videos.length > 0) {
+        modalVideoWrap.style.display = "flex";
+        tabsEl.innerHTML = app.videos.map((v, i) => `
+          <button class="btn ${i === 0 ? 'btn-primary' : 'btn-outline'}" id="mtab-${i}" onclick="switchModalVideo('${app.id}', ${i})">
+            ▶ ${v.label}
+          </button>
+        `).join("");
+        switchModalVideo(app.id, 0);
+      } else {
+        modalVideoWrap.style.display = "none";
+        modalVideo.pause();
+        modalVideo.src = "";
+        tabsEl.innerHTML = `<span class="tag">Prueba esta app directamente en vivo con el botón de abajo</span>`;
+      }
+
+      // Botones de acción + WhatsApp personalizado por app
+      const waText = encodeURIComponent(`Hola Vicsan Tech, me interesa la app ${app.name}. Quiero más información.`);
+      document.getElementById("modalLinks").innerHTML =
+        app.links.map(l => `
+          <a class="btn ${l.primary ? 'btn-primary' : 'btn-outline'}" href="${l.url}" target="_blank">${l.label}</a>
+        `).join("") +
+        `<a class="btn btn-wa" href="https://wa.me/${WHATSAPP}?text=${waText}" target="_blank">💬 Quiero ${app.name}</a>`;
+
+      appModal.classList.add("open");
+    }
+
+    function switchModalVideo(appId, idx) {
+      const app = APPS.find(a => a.id === appId);
+      if (!app || !app.videos[idx]) return;
+
+      app.videos.forEach((_, i) => {
+        const btn = document.getElementById(`mtab-${i}`);
+        if (btn) {
+          btn.className = `btn ${i === idx ? 'btn-primary' : 'btn-outline'}`;
+        }
+      });
+
+      modalVideo.src = app.videos[idx].src;
+      modalVideo.play().catch(() => {});
+    }
+
+    function closeModal() {
+      appModal.classList.remove("open");
+      modalVideo.pause();
+      modalVideo.src = "";
+      masterVideo.play().catch(() => {});
+      btnPlayPause.textContent = "⏸ Pausar";
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target === appModal) closeModal();
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && appModal.classList.contains("open")) closeModal();
+    });
+
+    // INICIAR TODO
+    renderApps();
+    buildPlaylist();
+  </script>
+</body>
+</html>
