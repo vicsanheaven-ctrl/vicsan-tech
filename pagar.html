@@ -13,6 +13,7 @@
     :root {
       --bg: #060a14;
       --card: #0d1526;
+      --card-inner: #080e1c;
       --border: rgba(148, 163, 184, 0.16);
       --border-hover: rgba(56, 189, 248, 0.45);
       --text: #f8fafc;
@@ -37,7 +38,7 @@
       background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
-      padding: 32px 18px 48px;
+      padding: 32px 18px 56px;
       display: flex;
       justify-content: center;
     }
@@ -107,7 +108,7 @@
       margin-bottom: 8px;
     }
 
-    input {
+    input[type="text"] {
       width: 100%;
       padding: 13px 15px;
       border-radius: 12px;
@@ -120,13 +121,13 @@
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    input:focus {
+    input[type="text"]:focus {
       border-color: var(--cyan);
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
     }
 
     .alerta {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto 22px;
       padding: 16px;
       border-radius: 14px;
@@ -148,6 +149,26 @@
       color: #86efac;
     }
 
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-title h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .section-title span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
     /* 3 columnas en escritorio, 2 en tablet, 1 en móvil */
     .grid-paquetes {
       display: grid;
@@ -156,15 +177,11 @@
     }
 
     @media (max-width: 960px) {
-      .grid-paquetes {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .grid-paquetes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 620px) {
-      .grid-paquetes {
-        grid-template-columns: 1fr;
-      }
+      .grid-paquetes { grid-template-columns: 1fr; }
     }
 
     .plan-card {
@@ -193,8 +210,8 @@
       margin-bottom: 12px;
     }
 
-    .plan-card h2 {
-      font-size: 1.12rem;
+    .plan-card h3 {
+      font-size: 1.1rem;
       font-weight: 700;
       color: var(--text);
       line-height: 1.3;
@@ -230,14 +247,6 @@
       color: var(--muted);
     }
 
-    .combo-desc {
-      margin-top: 10px;
-      font-size: 0.82rem;
-      color: var(--cyan);
-      font-weight: 500;
-      line-height: 1.4;
-    }
-
     .btn {
       width: 100%;
       padding: 13px 16px;
@@ -252,17 +261,198 @@
       transition: filter 0.2s ease, transform 0.15s ease;
     }
 
-    .btn:hover {
-      filter: brightness(1.08);
+    .btn:hover { filter: brightness(1.08); }
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ARMADOR DE COMBOS -10% */
+    .combo-builder {
+      margin-top: 38px;
+      background: var(--card);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 18px 40px -22px rgba(56, 189, 248, 0.22);
     }
 
-    .btn:active {
-      transform: scale(0.99);
+    .combo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
     }
 
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+    .badge-off {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #4ade80;
+      font-size: 0.74rem;
+      font-weight: 800;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .periodo-switch {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .periodo-btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .periodo-btn.active {
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      color: #ffffff;
+    }
+
+    .combo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 860px) {
+      .combo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 540px) {
+      .combo-grid { grid-template-columns: 1fr; }
+    }
+
+    .combo-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card-inner);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .combo-option:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .combo-option.selected {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.1);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .combo-option-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .combo-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      border: 1.5px solid var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      color: transparent;
+    }
+
+    .combo-option.selected .combo-check {
+      border-color: var(--cyan);
+      background: var(--cyan);
+      color: #060a14;
+    }
+
+    .combo-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .combo-price {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #4ade80;
+      white-space: nowrap;
+    }
+
+    .combo-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .summary-numbers {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .subtotal-tachado {
+      font-size: 0.95rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .ahorro-txt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .total-combo {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .btn-combo {
+      width: auto;
+      min-width: 240px;
+      padding: 13px 22px;
+      background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
+      color: #022c22;
+      box-shadow: 0 8px 20px -8px rgba(34, 197, 94, 0.5);
+    }
+
+    @media (max-width: 620px) {
+      .btn-combo { width: 100%; }
     }
 
     .volver {
@@ -286,9 +476,7 @@
       font-weight: 600;
     }
 
-    .footer-vicsan a:hover {
-      text-decoration: underline;
-    }
+    .footer-vicsan a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -309,8 +497,49 @@
       <input id="input-slug" type="text" placeholder="Ej: mi-negocio" autocomplete="off" />
     </section>
 
+    <div class="section-title">
+      <h2>Planes Individuales</h2>
+      <span>Elige tu aplicación en modalidad Mensual o Trimestral</span>
+    </div>
+
     <section id="lista-paquetes" class="grid-paquetes">
       <p style="color: var(--muted); text-align: center; grid-column: 1 / -1;">Cargando planes disponibles...</p>
+    </section>
+
+    <!-- ARMADOR DE COMBOS CON 10% DE DESCUENTO -->
+    <section id="seccion-combo" class="combo-builder" style="display:none;">
+      <div class="combo-top">
+        <div>
+          <h2 style="font-size:1.25rem; font-weight:800;">
+            Arma tu Combo Personalizado <span class="badge-off">10% OFF</span>
+          </h2>
+          <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;">
+            Selecciona 2 o más aplicaciones y obtén automáticamente un 10% de descuento sobre el total.
+          </p>
+        </div>
+        <div class="periodo-switch">
+          <button type="button" id="btn-per-mensual" class="periodo-btn active" onclick="cambiarPeriodoCombo('mensual')">Mensual (30d)</button>
+          <button type="button" id="btn-per-trimestral" class="periodo-btn" onclick="cambiarPeriodoCombo('trimestral')">Trimestral (90d)</button>
+        </div>
+      </div>
+
+      <div id="combo-opciones" class="combo-grid"></div>
+
+      <div class="combo-summary">
+        <div>
+          <p id="combo-detalle-txt" style="font-size:0.8rem; color:var(--muted); margin-bottom:4px;">
+            Selecciona al menos 2 aplicaciones para activar el 10% de descuento
+          </p>
+          <div class="summary-numbers">
+            <span id="combo-subtotal" class="subtotal-tachado" style="display:none;"></span>
+            <span id="combo-total" class="total-combo">$ 0</span>
+            <span id="combo-ahorro" class="ahorro-txt" style="display:none;"></span>
+          </div>
+        </div>
+        <button id="btn-pagar-combo" class="btn btn-combo" type="button" disabled onclick="iniciarPagoCombo(this)">
+          Pagar Combo con Wompi
+        </button>
+      </div>
     </section>
 
     <footer class="footer-vicsan">
@@ -320,7 +549,6 @@
   </main>
 
   <script>
-    // === CONFIGURACIÓN ===
     const SUPABASE_URL = "https://lkvpvaybrxmznahznsln.supabase.co";
     const SUPABASE_KEY = "sb_publishable_YMHx-XXLMzrqmguHuqqPwg_DWZ0LYdU";
     const WOMPI_PUBLIC_KEY = "pub_prod_GYnR8T70jBviweHXGmBWKjmN6v05U7Jq";
@@ -341,6 +569,7 @@
       nailsflow: "spa_unas",
       nails_flow: "spa_unas",
       futbarber: "barberia",
+      barberflow: "barberia",
       coachfitpro: "gimnasio",
       "m-05": "gimnasio",
       m05: "gimnasio"
@@ -351,12 +580,16 @@
       control_gastos: "AlDía",
       confecciones: "ModistApp",
       spa_unas: "NailsFlow",
-      barberia: "Futbarber",
+      barberia: "BarberFlow",
       gimnasio: "CoachFitPRO",
       lavadero: "Lavadero de Autos",
       veterinaria: "Veterinarias",
       acuarela: "ACUARELA"
     };
+
+    let planesIndividuales = [];
+    let periodoCombo = "mensual";
+    let seleccionadosCombo = new Set();
 
     const params = new URLSearchParams(window.location.search);
     if (params.get("tienda")) {
@@ -376,7 +609,12 @@
     function nombreLimpioPlan(nombre) {
       if (!nombre) return "Plan Vicsan Tech";
       if (/alerta instant/i.test(nombre)) return "AvisoPago Mensual";
+      if (/futbarber/i.test(nombre)) return nombre.replace(/futbarber(\s+pro)?/i, "BarberFlow");
       return nombre;
+    }
+
+    function esTrimestral(dias) {
+      return Number(dias) >= 80;
     }
 
     function etiquetaPeriodo(dias) {
@@ -391,16 +629,14 @@
         style: "currency",
         currency: "COP",
         maximumFractionDigits: 0
-      }).format(Number(valor) || 0);
+      }).format(Math.round(Number(valor) || 0));
     }
 
-    // Ordena por microapp: primero Mensual y justo al lado su Trimestral
     function ordenarPaquetes(lista) {
       const precioBaseGrupo = {};
       lista.forEach((p) => {
         const apps = Array.isArray(p.apps) ? p.apps.map(normalizarClaveApp) : [];
-        const esCombo = apps.length > 1;
-        const grupoId = esCombo ? `combo_${p.codigo}` : (apps[0] || p.codigo);
+        const grupoId = apps[0] || p.codigo;
         const precio = Number(p.precio_cop) || 0;
         if (precioBaseGrupo[grupoId] === undefined || precio < precioBaseGrupo[grupoId]) {
           precioBaseGrupo[grupoId] = precio;
@@ -410,13 +646,8 @@
       return [...lista].sort((a, b) => {
         const appsA = Array.isArray(a.apps) ? a.apps.map(normalizarClaveApp) : [];
         const appsB = Array.isArray(b.apps) ? b.apps.map(normalizarClaveApp) : [];
-        const comboA = appsA.length > 1 ? 1 : 0;
-        const comboB = appsB.length > 1 ? 1 : 0;
-
-        if (comboA !== comboB) return comboA - comboB;
-
-        const grupoA = comboA ? `combo_${a.codigo}` : (appsA[0] || a.codigo);
-        const grupoB = comboB ? `combo_${b.codigo}` : (appsB[0] || b.codigo);
+        const grupoA = appsA[0] || a.codigo;
+        const grupoB = appsB[0] || b.codigo;
 
         if (grupoA !== grupoB) {
           const diffPrecio = (precioBaseGrupo[grupoA] || 0) - (precioBaseGrupo[grupoB] || 0);
@@ -424,11 +655,7 @@
           return grupoA.localeCompare(grupoB);
         }
 
-        const diasA = Number(a.dias_duracion) || 30;
-        const diasB = Number(b.dias_duracion) || 30;
-        if (diasA !== diasB) return diasA - diasB;
-
-        return (Number(a.precio_cop) || 0) - (Number(b.precio_cop) || 0);
+        return (Number(a.dias_duracion) || 30) - (Number(b.dias_duracion) || 30);
       });
     }
 
@@ -453,45 +680,123 @@
         return;
       }
 
-      const ordenados = ordenarPaquetes(data);
+      // Solo mostramos planes individuales limpios (los combos se arman en el bloque -10%)
+      const soloIndividuales = data.filter((p) => !Array.isArray(p.apps) || p.apps.length <= 1);
+      planesIndividuales = ordenarPaquetes(soloIndividuales);
 
-      contenedor.innerHTML = ordenados.map((p) => {
-        const apps = Array.isArray(p.apps) ? p.apps : [];
-        const esCombo = apps.length > 1;
+      contenedor.innerHTML = planesIndividuales.map((p) => {
         const periodo = etiquetaPeriodo(p.dias_duracion);
-        const resumenCombo = esCombo
-          ? `<p class="combo-desc">Incluye: ${apps.map(nombreLimpioApp).join(" + ")}</p>`
-          : "";
-
         return `
           <article class="plan-card">
             <div>
               <div class="plan-header">
-                <h2>${nombreLimpioPlan(p.nombre)}</h2>
+                <h3>${nombreLimpioPlan(p.nombre)}</h3>
                 <span class="badge-periodo ${periodo.clase}">${periodo.texto}</span>
               </div>
               <div class="precio">${formatearCOP(p.precio_cop)} <span>/ ${p.dias_duracion} días</span></div>
-              ${resumenCombo}
             </div>
-            <button class="btn" type="button" onclick="iniciarPago('${p.codigo}', this)">
+            <button class="btn" type="button" onclick="iniciarPago({ codigo_paquete: '${p.codigo}' }, this)">
               Pagar con Wompi
             </button>
           </article>
         `;
       }).join("");
+
+      if (planesIndividuales.length >= 2) {
+        document.getElementById("seccion-combo").style.display = "block";
+        renderComboBuilder();
+      }
     }
 
-    async function iniciarPago(codigoPaquete, boton) {
+    function cambiarPeriodoCombo(periodo) {
+      periodoCombo = periodo;
+      seleccionadosCombo.clear();
+      document.getElementById("btn-per-mensual").classList.toggle("active", periodo === "mensual");
+      document.getElementById("btn-per-trimestral").classList.toggle("active", periodo === "trimestral");
+      renderComboBuilder();
+    }
+
+    function obtenerPlanesDelPeriodo() {
+      return planesIndividuales.filter((p) =>
+        periodoCombo === "trimestral" ? esTrimestral(p.dias_duracion) : !esTrimestral(p.dias_duracion)
+      );
+    }
+
+    function toggleAppCombo(codigo) {
+      if (seleccionadosCombo.has(codigo)) {
+        seleccionadosCombo.delete(codigo);
+      } else {
+        seleccionadosCombo.add(codigo);
+      }
+      renderComboBuilder();
+    }
+
+    function renderComboBuilder() {
+      const opciones = obtenerPlanesDelPeriodo();
+      const grid = document.getElementById("combo-opciones");
+
+      if (!opciones.length) {
+        grid.innerHTML = `<p style="color:var(--muted); font-size:0.86rem; grid-column:1 / -1;">No hay planes configurados en modalidad ${periodoCombo} aún.</p>`;
+      } else {
+        grid.innerHTML = opciones.map((p) => {
+          const sel = seleccionadosCombo.has(p.codigo);
+          const appKey = Array.isArray(p.apps) && p.apps[0] ? p.apps[0] : p.codigo;
+          const titulo = nombreLimpioApp(appKey);
+          return `
+            <div class="combo-option ${sel ? "selected" : ""}" onclick="toggleAppCombo('${p.codigo}')">
+              <div class="combo-option-left">
+                <span class="combo-check">✓</span>
+                <span class="combo-name">${titulo}</span>
+              </div>
+              <span class="combo-price">${formatearCOP(p.precio_cop)}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const elegidos = opciones.filter((p) => seleccionadosCombo.has(p.codigo));
+      const subtotal = elegidos.reduce((acc, p) => acc + (Number(p.precio_cop) || 0), 0);
+      const descuento = Math.round(subtotal * 0.1);
+      const total = subtotal - descuento;
+
+      const txtDetalle = document.getElementById("combo-detalle-txt");
+      const elSub = document.getElementById("combo-subtotal");
+      const elTotal = document.getElementById("combo-total");
+      const elAhorro = document.getElementById("combo-ahorro");
+      const btn = document.getElementById("btn-pagar-combo");
+
+      if (elegidos.length < 2) {
+        txtDetalle.textContent = elegidos.length === 1
+          ? "Selecciona 1 aplicación más para activar el 10% de descuento"
+          : "Selecciona al menos 2 aplicaciones para activar el 10% de descuento";
+        elSub.style.display = "none";
+        elAhorro.style.display = "none";
+        elTotal.textContent = formatearCOP(subtotal);
+        btn.disabled = true;
+      } else {
+        const nombres = elegidos.map((p) => nombreLimpioApp(p.apps?.[0] || p.codigo)).join(" + ");
+        txtDetalle.textContent = `Tu combo (${elegidos.length} apps): ${nombres}`;
+        elSub.textContent = formatearCOP(subtotal);
+        elSub.style.display = "inline";
+        elTotal.textContent = formatearCOP(total);
+        elAhorro.textContent = `Ahorras ${formatearCOP(descuento)} (-10%)`;
+        elAhorro.style.display = "inline-block";
+        btn.disabled = false;
+      }
+    }
+
+    function iniciarPagoCombo(boton) {
+      const codigos = Array.from(seleccionadosCombo);
+      if (codigos.length < 2) return;
+      iniciarPago({ codigos_paquetes: codigos }, boton);
+    }
+
+    async function iniciarPago(payloadPlan, boton) {
       const slug = document.getElementById("input-slug").value.trim().toLowerCase();
       document.getElementById("alerta").style.display = "none";
 
       if (!slug) {
         mostrarAlerta("error", "Escribe primero el <strong>código de tu tienda o negocio</strong> arriba.");
-        return;
-      }
-
-      if (!WOMPI_PUBLIC_KEY || WOMPI_PUBLIC_KEY.includes("PEGA_AQUI")) {
-        mostrarAlerta("error", "Falta configurar la llave pública de Wompi en pagar.html.");
         return;
       }
 
@@ -503,7 +808,7 @@
         const resp = await fetch(`${SUPABASE_URL}/functions/v1/wompi-firma`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ slug, codigo_paquete: codigoPaquete })
+          body: JSON.stringify({ slug, ...payloadPlan })
         });
 
         const data = await resp.json();
