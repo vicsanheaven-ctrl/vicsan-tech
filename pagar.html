@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vicsan Tech — Activar o Renovar Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="text/javascript" src="https://checkout.wompi.co/widget.js"></script>
+  <style>
+    :root {
+      --bg: #060a14;
+      --card: #0d1526;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hover: rgba(56, 189, 248, 0.45);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --indigo: #6366f1;
+      --green: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.14), transparent 44%),
+        radial-gradient(circle at 88% 0%, rgba(99, 102, 241, 0.16), transparent 44%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 32px 16px 48px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--cyan);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .box-tienda {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.6);
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    .alerta {
+      padding: 16px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      display: none;
+      text-align: center;
+    }
+
+    .alerta.error {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .alerta.ok {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+    }
+
+    .grid-paquetes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .plan-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      box-shadow: 0 14px 32px -14px rgba(56, 189, 248, 0.2), 0 10px 26px -14px rgba(99, 102, 241, 0.24);
+    }
+
+    .plan-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .plan-card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .badge-periodo {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #a5b4fc;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .precio {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.02em;
+    }
+
+    .precio span {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .combo-desc {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--cyan);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -8px rgba(99, 102, 241, 0.55);
+      transition: filter 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .volver {
+      display: inline-block;
+      margin-top: 10px;
+      color: #ffffff;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .footer-vicsan {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .footer-vicsan a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-vicsan a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="brand-pill">
+        <span class="brand-dot"></span>
+        <span>Vicsan Tech</span>
+      </div>
+      <h1>Activar o Renovar Plan</h1>
+      <p>Pago seguro con Nequi, PSE, Bancolombia o Tarjeta · Activación automática</p>
+    </header>
+
+    <div id="alerta" class="alerta"></div>
+
+    <section class="box-tienda">
+      <label for="input-slug">Código de tu tienda o negocio</label>
+      <input id="input-slug" type="text" placeholder="Ej: mi-negocio" autocomplete="off" />
+    </section>
+
+    <section id="lista-paquetes" class="grid-paquetes">
+      <p style="color: var(--muted); text-align: center; grid-column: 1 / -1;">Cargando planes disponibles...</p>
+    </section>
+
+    <footer class="footer-vicsan">
+      ¿Quieres conocer todas nuestras soluciones para tu negocio?
+      <a href="https://vicsanheaven-ctrl.github.io/vicsan-tech/" target="_blank" rel="noopener">Explora Vicsan Tech ↗</a>
+    </footer>
+  </main>
+
+  <script>
+    // === CONFIGURACIÓN ===
+    const SUPABASE_URL = "https://lkvpvaybrxmznahznsln.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_YMHx-XXLMzrqmguHuqqPwg_DWZ0LYdU";
+    const WOMPI_PUBLIC_KEY = "pub_prod_GYnR8T70jBviweHXGmBWKjmN6v05U7Jq";
+
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // Traducción limpia solo para combos (nunca se muestran códigos técnicos)
+    const NOMBRES_COMERCIALES = {
+      alerta_pagos: "AvisoPago",
+      "m-07": "AvisoPago",
+      m07: "AvisoPago",
+      control_gastos: "AlDía",
+      "control:gastos": "AlDía",
+      confecciones: "ModistApp",
+      spa_unas: "NailsFlow",
+      barberia: "Futbarber",
+      gimnasio: "CoachFitPRO",
+      lavadero: "Lavadero de Autos",
+      veterinaria: "Veterinarias",
+      acuarela: "ACUARELA"
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("tienda")) {
+      document.getElementById("input-slug").value = params.get("tienda");
+    }
+
+    function nombreLimpioApp(key) {
+      const k = String(key || "").trim().toLowerCase();
+      return NOMBRES_COMERCIALES[k] || key;
+    }
+
+    function nombreLimpioPlan(nombre) {
+      if (!nombre) return "Plan Vicsan Tech";
+      if (/alerta instant/i.test(nombre)) return "AvisoPago Mensual";
+      return nombre;
+    }
+
+    function etiquetaPeriodo(dias) {
+      const d = Number(dias) || 30;
+      if (d >= 80 && d <= 100) return "Trimestral";
+      if (d >= 350) return "Anual";
+      return "Mensual";
+    }
+
+    function formatearCOP(valor) {
+      return new Intl.NumberFormat("es-CO", {
+        style: "currency",
+        currency: "COP",
+        maximumFractionDigits: 0
+      }).format(Number(valor) || 0);
+    }
+
+    function mostrarAlerta(tipo, html) {
+      const box = document.getElementById("alerta");
+      box.className = `alerta ${tipo}`;
+      box.innerHTML = html;
+      box.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function cargarPaquetes() {
+      const contenedor = document.getElementById("lista-paquetes");
+      const { data, error } = await db
+        .from("paquetes")
+        .select("codigo, nombre, precio_cop, dias_duracion, apps")
+        .eq("activo", true)
+        .order("precio_cop", { ascending: true });
+
+      if (error || !data?.length) {
+        contenedor.innerHTML = `<p style="color:#fca5a5; text-align:center; grid-column:1 / -1;">No se pudieron cargar los planes disponibles.</p>`;
+        return;
+      }
+
+      contenedor.innerHTML = data.map((p) => {
+        const apps = Array.isArray(p.apps) ? p.apps : [];
+        const esCombo = apps.length > 1;
+        const resumenCombo = esCombo
+          ? `<p class="combo-desc">Incluye: ${apps.map(nombreLimpioApp).join(" + ")}</p>`
+          : "";
+
+        return `
+          <article class="plan-card">
+            <div>
+              <div class="plan-header">
+                <h2>${nombreLimpioPlan(p.nombre)}</h2>
+                <span class="badge-periodo">${etiquetaPeriodo(p.dias_duracion)}</span>
+              </div>
+              <div class="precio">${formatearCOP(p.precio_cop)} <span>/ ${p.dias_duracion} días</span></div>
+              ${resumenCombo}
+            </div>
+            <button class="btn" type="button" onclick="iniciarPago('${p.codigo}', this)">
+              Pagar con Wompi
+            </button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function iniciarPago(codigoPaquete, boton) {
+      const slug = document.getElementById("input-slug").value.trim().toLowerCase();
+      document.getElementById("alerta").style.display = "none";
+
+      if (!slug) {
+        mostrarAlerta("error", "Escribe primero el <strong>código de tu tienda o negocio</strong> arriba.");
+        return;
+      }
+
+      if (!WOMPI_PUBLIC_KEY || WOMPI_PUBLIC_KEY.includes("PEGA_AQUI")) {
+        mostrarAlerta("error", "Falta configurar la llave pública de Wompi en pagar.html.");
+        return;
+      }
+
+      const textoOriginal = boton.textContent;
+      boton.disabled = true;
+      boton.textContent = "Preparando pago...";
+
+      try {
+        const resp = await fetch(`${SUPABASE_URL}/functions/v1/wompi-firma`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ slug, codigo_paquete: codigoPaquete })
+        });
+
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) {
+          throw new Error(data.error || "No se pudo generar la orden de pago");
+        }
+
+        const checkout = new WidgetCheckout({
+          currency: data.moneda,
+          amountInCents: data.monto_en_centavos,
+          reference: data.referencia,
+          publicKey: WOMPI_PUBLIC_KEY,
+          signature: { integrity: data.firma_integridad }
+        });
+
+        checkout.open((result) => {
+          const tx = result?.transaction;
+          if (!tx) return;
+
+          if (tx.status === "APPROVED") {
+            mostrarAlerta(
+              "ok",
+              `¡Pago aprobado! Tu plan <strong>${nombreLimpioPlan(data.paquete_nombre)}</strong> se activó automáticamente por ${data.dias_duracion} días.<br>
+              <a class="volver" href="https://vicsanheaven-ctrl.github.io/vicsan-tech/">Explorar más herramientas de Vicsan Tech →</a>`
+            );
+          } else if (tx.status === "PENDING") {
+            mostrarAlerta("ok", "Tu pago está pendiente de confirmación. Apenas se apruebe, tu plan se activará automáticamente.");
+          } else {
+            mostrarAlerta("error", `La transacción terminó con estado: ${tx.status}. Puedes intentar de nuevo.`);
+          }
+        });
+      } catch (err) {
+        mostrarAlerta("error", err.message || "Error conectando con la pasarela de pago");
+      } finally {
+        boton.disabled = false;
+        boton.textContent = textoOriginal;
+      }
+    }
+
+    cargarPaquetes();
+  </script>
+</body>
+</html>
