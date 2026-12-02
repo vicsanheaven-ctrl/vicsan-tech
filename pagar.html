@@ -37,19 +37,19 @@
       background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
-      padding: 32px 16px 48px;
+      padding: 32px 18px 48px;
       display: flex;
       justify-content: center;
     }
 
     .container {
       width: 100%;
-      max-width: 780px;
+      max-width: 1120px;
     }
 
     header {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .brand-pill {
@@ -77,7 +77,7 @@
     }
 
     header h1 {
-      font-size: 1.9rem;
+      font-size: 1.95rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       margin-bottom: 8px;
@@ -90,11 +90,12 @@
     }
 
     .box-tienda {
+      max-width: 540px;
+      margin: 0 auto 28px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
-      margin-bottom: 24px;
       box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.6);
     }
 
@@ -125,9 +126,10 @@
     }
 
     .alerta {
+      max-width: 720px;
+      margin: 0 auto 22px;
       padding: 16px;
       border-radius: 14px;
-      margin-bottom: 20px;
       font-size: 0.92rem;
       line-height: 1.5;
       display: none;
@@ -146,10 +148,23 @@
       color: #86efac;
     }
 
+    /* 3 columnas en escritorio, 2 en tablet, 1 en móvil */
     .grid-paquetes {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .grid-paquetes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .grid-paquetes {
+        grid-template-columns: 1fr;
+      }
     }
 
     .plan-card {
@@ -175,11 +190,11 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .plan-card h2 {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: var(--text);
       line-height: 1.3;
@@ -196,15 +211,21 @@
       font-weight: 600;
     }
 
+    .badge-periodo.trimestral {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--cyan);
+    }
+
     .precio {
-      font-size: 2rem;
+      font-size: 1.95rem;
       font-weight: 800;
       color: var(--green);
       letter-spacing: -0.02em;
     }
 
     .precio span {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 500;
       color: var(--muted);
     }
@@ -225,7 +246,7 @@
       background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
       color: #ffffff;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       cursor: pointer;
       box-shadow: 0 8px 20px -8px rgba(99, 102, 241, 0.55);
       transition: filter 0.2s ease, transform 0.15s ease;
@@ -253,9 +274,9 @@
     }
 
     .footer-vicsan {
-      margin-top: 32px;
+      margin-top: 36px;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
@@ -306,13 +327,28 @@
 
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    // Traducción limpia solo para combos (nunca se muestran códigos técnicos)
+    const APP_ALIASES = {
+      avisopago: "alerta_pagos",
+      aviso_pago: "alerta_pagos",
+      "m-07": "alerta_pagos",
+      m07: "alerta_pagos",
+      aldia: "control_gastos",
+      al_dia: "control_gastos",
+      "control:gastos": "control_gastos",
+      modistapp: "confecciones",
+      m01: "confecciones",
+      "m-01": "confecciones",
+      nailsflow: "spa_unas",
+      nails_flow: "spa_unas",
+      futbarber: "barberia",
+      coachfitpro: "gimnasio",
+      "m-05": "gimnasio",
+      m05: "gimnasio"
+    };
+
     const NOMBRES_COMERCIALES = {
       alerta_pagos: "AvisoPago",
-      "m-07": "AvisoPago",
-      m07: "AvisoPago",
       control_gastos: "AlDía",
-      "control:gastos": "AlDía",
       confecciones: "ModistApp",
       spa_unas: "NailsFlow",
       barberia: "Futbarber",
@@ -327,9 +363,14 @@
       document.getElementById("input-slug").value = params.get("tienda");
     }
 
-    function nombreLimpioApp(key) {
+    function normalizarClaveApp(key) {
       const k = String(key || "").trim().toLowerCase();
-      return NOMBRES_COMERCIALES[k] || key;
+      return APP_ALIASES[k] || k;
+    }
+
+    function nombreLimpioApp(key) {
+      const norm = normalizarClaveApp(key);
+      return NOMBRES_COMERCIALES[norm] || key;
     }
 
     function nombreLimpioPlan(nombre) {
@@ -340,9 +381,9 @@
 
     function etiquetaPeriodo(dias) {
       const d = Number(dias) || 30;
-      if (d >= 80 && d <= 100) return "Trimestral";
-      if (d >= 350) return "Anual";
-      return "Mensual";
+      if (d >= 80 && d <= 100) return { texto: "Trimestral", clase: "trimestral" };
+      if (d >= 350) return { texto: "Anual", clase: "trimestral" };
+      return { texto: "Mensual", clase: "" };
     }
 
     function formatearCOP(valor) {
@@ -351,6 +392,44 @@
         currency: "COP",
         maximumFractionDigits: 0
       }).format(Number(valor) || 0);
+    }
+
+    // Ordena por microapp: primero Mensual y justo al lado su Trimestral
+    function ordenarPaquetes(lista) {
+      const precioBaseGrupo = {};
+      lista.forEach((p) => {
+        const apps = Array.isArray(p.apps) ? p.apps.map(normalizarClaveApp) : [];
+        const esCombo = apps.length > 1;
+        const grupoId = esCombo ? `combo_${p.codigo}` : (apps[0] || p.codigo);
+        const precio = Number(p.precio_cop) || 0;
+        if (precioBaseGrupo[grupoId] === undefined || precio < precioBaseGrupo[grupoId]) {
+          precioBaseGrupo[grupoId] = precio;
+        }
+      });
+
+      return [...lista].sort((a, b) => {
+        const appsA = Array.isArray(a.apps) ? a.apps.map(normalizarClaveApp) : [];
+        const appsB = Array.isArray(b.apps) ? b.apps.map(normalizarClaveApp) : [];
+        const comboA = appsA.length > 1 ? 1 : 0;
+        const comboB = appsB.length > 1 ? 1 : 0;
+
+        if (comboA !== comboB) return comboA - comboB;
+
+        const grupoA = comboA ? `combo_${a.codigo}` : (appsA[0] || a.codigo);
+        const grupoB = comboB ? `combo_${b.codigo}` : (appsB[0] || b.codigo);
+
+        if (grupoA !== grupoB) {
+          const diffPrecio = (precioBaseGrupo[grupoA] || 0) - (precioBaseGrupo[grupoB] || 0);
+          if (diffPrecio !== 0) return diffPrecio;
+          return grupoA.localeCompare(grupoB);
+        }
+
+        const diasA = Number(a.dias_duracion) || 30;
+        const diasB = Number(b.dias_duracion) || 30;
+        if (diasA !== diasB) return diasA - diasB;
+
+        return (Number(a.precio_cop) || 0) - (Number(b.precio_cop) || 0);
+      });
     }
 
     function mostrarAlerta(tipo, html) {
@@ -374,9 +453,12 @@
         return;
       }
 
-      contenedor.innerHTML = data.map((p) => {
+      const ordenados = ordenarPaquetes(data);
+
+      contenedor.innerHTML = ordenados.map((p) => {
         const apps = Array.isArray(p.apps) ? p.apps : [];
         const esCombo = apps.length > 1;
+        const periodo = etiquetaPeriodo(p.dias_duracion);
         const resumenCombo = esCombo
           ? `<p class="combo-desc">Incluye: ${apps.map(nombreLimpioApp).join(" + ")}</p>`
           : "";
@@ -386,7 +468,7 @@
             <div>
               <div class="plan-header">
                 <h2>${nombreLimpioPlan(p.nombre)}</h2>
-                <span class="badge-periodo">${etiquetaPeriodo(p.dias_duracion)}</span>
+                <span class="badge-periodo ${periodo.clase}">${periodo.texto}</span>
               </div>
               <div class="precio">${formatearCOP(p.precio_cop)} <span>/ ${p.dias_duracion} días</span></div>
               ${resumenCombo}
