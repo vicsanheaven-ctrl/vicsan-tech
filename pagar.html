@@ -91,13 +91,59 @@
     }
 
     .box-tienda {
-      max-width: 540px;
+      max-width: 580px;
       margin: 0 auto 28px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 20px;
       box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.6);
+    }
+
+    .modo-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 18px;
+    }
+
+    .modo-tab {
+      padding: 10px 12px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .modo-tab.active {
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      color: #ffffff;
+    }
+
+    .campo-grupo {
+      margin-bottom: 14px;
+    }
+
+    .campo-grupo:last-child {
+      margin-bottom: 0;
+    }
+
+    .campos-dos-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .campos-dos-col { grid-template-columns: 1fr; }
     }
 
     label {
@@ -105,25 +151,39 @@
       font-size: 0.82rem;
       font-weight: 600;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    input[type="text"] {
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"] {
       width: 100%;
-      padding: 13px 15px;
+      padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 500;
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    input[type="text"]:focus {
+    input[type="text"]:focus,
+    input[type="tel"]:focus,
+    input[type="email"]:focus {
       border-color: var(--cyan);
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    .slug-preview {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .slug-preview strong {
+      color: var(--cyan);
     }
 
     .alerta {
@@ -149,6 +209,18 @@
       color: #86efac;
     }
 
+    .btn-wa-ok {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: #22c55e;
+      color: #022c22;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+
     .section-title {
       display: flex;
       align-items: center;
@@ -169,7 +241,6 @@
       color: var(--muted);
     }
 
-    /* 3 columnas en escritorio, 2 en tablet, 1 en móvil */
     .grid-paquetes {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -493,8 +564,43 @@
     <div id="alerta" class="alerta"></div>
 
     <section class="box-tienda">
-      <label for="input-slug">Código de tu tienda o negocio</label>
-      <input id="input-slug" type="text" placeholder="Ej: mi-negocio" autocomplete="off" />
+      <div class="modo-tabs">
+        <button type="button" id="tab-nuevo" class="modo-tab active" onclick="cambiarModo('nuevo')">
+          Soy cliente nuevo
+        </button>
+        <button type="button" id="tab-renovar" class="modo-tab" onclick="cambiarModo('renovar')">
+          Ya tengo cuenta (Renovar)
+        </button>
+      </div>
+
+      <!-- FORMULARIO CLIENTE NUEVO -->
+      <div id="panel-nuevo">
+        <div class="campo-grupo">
+          <label for="input-nombre-negocio">Nombre de tu negocio</label>
+          <input id="input-nombre-negocio" type="text" placeholder="Ej: Barbería El Rey" autocomplete="organization" oninput="actualizarPreviewSlug()" />
+          <div id="slug-preview" class="slug-preview" style="display:none;">
+            Tu código de tienda será: <strong id="slug-preview-valor"></strong>
+          </div>
+        </div>
+        <div class="campos-dos-col">
+          <div class="campo-grupo">
+            <label for="input-whatsapp">Tu WhatsApp (para enviarte el acceso)</label>
+            <input id="input-whatsapp" type="tel" placeholder="Ej: 3001234567" autocomplete="tel" />
+          </div>
+          <div class="campo-grupo">
+            <label for="input-correo">Tu correo electrónico</label>
+            <input id="input-correo" type="email" placeholder="Ej: correo@gmail.com" autocomplete="email" />
+          </div>
+        </div>
+      </div>
+
+      <!-- FORMULARIO RENOVACIÓN -->
+      <div id="panel-renovar" style="display:none;">
+        <div class="campo-grupo">
+          <label for="input-slug">Código de tu tienda o negocio</label>
+          <input id="input-slug" type="text" placeholder="Ej: mi-negocio" autocomplete="off" />
+        </div>
+      </div>
     </section>
 
     <div class="section-title">
@@ -552,6 +658,7 @@
     const SUPABASE_URL = "https://lkvpvaybrxmznahznsln.supabase.co";
     const SUPABASE_KEY = "sb_publishable_YMHx-XXLMzrqmguHuqqPwg_DWZ0LYdU";
     const WOMPI_PUBLIC_KEY = "pub_prod_GYnR8T70jBviweHXGmBWKjmN6v05U7Jq";
+    const WHATSAPP_VICSAN = "573000000000"; // <-- Cambia por tu número de WhatsApp con 57 adelante
 
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -587,13 +694,47 @@
       acuarela: "ACUARELA"
     };
 
+    let modoActual = "nuevo";
     let planesIndividuales = [];
     let periodoCombo = "mensual";
     let seleccionadosCombo = new Set();
 
+    function generarSlug(texto) {
+      return String(texto || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 40);
+    }
+
+    function actualizarPreviewSlug() {
+      const nombre = document.getElementById("input-nombre-negocio").value;
+      const slug = generarSlug(nombre);
+      const preview = document.getElementById("slug-preview");
+      if (slug) {
+        document.getElementById("slug-preview-valor").textContent = slug;
+        preview.style.display = "block";
+      } else {
+        preview.style.display = "none";
+      }
+    }
+
+    function cambiarModo(modo) {
+      modoActual = modo;
+      document.getElementById("tab-nuevo").classList.toggle("active", modo === "nuevo");
+      document.getElementById("tab-renovar").classList.toggle("active", modo === "renovar");
+      document.getElementById("panel-nuevo").style.display = modo === "nuevo" ? "block" : "none";
+      document.getElementById("panel-renovar").style.display = modo === "renovar" ? "block" : "none";
+      document.getElementById("alerta").style.display = "none";
+    }
+
+    // Si el enlace trae ?tienda=..., abre directo en modo Renovación
     const params = new URLSearchParams(window.location.search);
     if (params.get("tienda")) {
       document.getElementById("input-slug").value = params.get("tienda");
+      cambiarModo("renovar");
     }
 
     function normalizarClaveApp(key) {
@@ -680,7 +821,6 @@
         return;
       }
 
-      // Solo mostramos planes individuales limpios (los combos se arman en el bloque -10%)
       const soloIndividuales = data.filter((p) => !Array.isArray(p.apps) || p.apps.length <= 1);
       planesIndividuales = ordenarPaquetes(soloIndividuales);
 
@@ -792,12 +932,54 @@
     }
 
     async function iniciarPago(payloadPlan, boton) {
-      const slug = document.getElementById("input-slug").value.trim().toLowerCase();
       document.getElementById("alerta").style.display = "none";
 
-      if (!slug) {
-        mostrarAlerta("error", "Escribe primero el <strong>código de tu tienda o negocio</strong> arriba.");
-        return;
+      let bodyFirma = { ...payloadPlan };
+      let datosClienteWompi = null;
+      let slugFinal = "";
+      let nombreNegocio = "";
+
+      if (modoActual === "nuevo") {
+        nombreNegocio = document.getElementById("input-nombre-negocio").value.trim();
+        const whatsapp = document.getElementById("input-whatsapp").value.replace(/\D/g, "");
+        const correo = document.getElementById("input-correo").value.trim();
+
+        if (!nombreNegocio) {
+          mostrarAlerta("error", "Escribe el <strong>nombre de tu negocio</strong> arriba para continuar.");
+          return;
+        }
+        if (whatsapp.length < 10) {
+          mostrarAlerta("error", "Escribe un <strong>número de WhatsApp válido</strong> (10 dígitos) para enviarte tu acceso.");
+          return;
+        }
+        if (!correo || !correo.includes("@")) {
+          mostrarAlerta("error", "Escribe un <strong>correo electrónico válido</strong>.");
+          return;
+        }
+
+        slugFinal = generarSlug(nombreNegocio);
+        bodyFirma = {
+          ...payloadPlan,
+          slug: slugFinal,
+          es_nuevo: true,
+          nombre_negocio: nombreNegocio,
+          whatsapp,
+          correo
+        };
+
+        datosClienteWompi = {
+          email: correo,
+          fullName: nombreNegocio,
+          phoneNumber: whatsapp.slice(-10),
+          phoneNumberPrefix: "+57"
+        };
+      } else {
+        slugFinal = document.getElementById("input-slug").value.trim().toLowerCase();
+        if (!slugFinal) {
+          mostrarAlerta("error", "Escribe primero el <strong>código de tu tienda o negocio</strong> arriba.");
+          return;
+        }
+        bodyFirma.slug = slugFinal;
       }
 
       const textoOriginal = boton.textContent;
@@ -808,7 +990,7 @@
         const resp = await fetch(`${SUPABASE_URL}/functions/v1/wompi-firma`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ slug, ...payloadPlan })
+          body: JSON.stringify(bodyFirma)
         });
 
         const data = await resp.json();
@@ -816,22 +998,37 @@
           throw new Error(data.error || "No se pudo generar la orden de pago");
         }
 
-        const checkout = new WidgetCheckout({
+        const opcionesCheckout = {
           currency: data.moneda,
           amountInCents: data.monto_en_centavos,
           reference: data.referencia,
           publicKey: WOMPI_PUBLIC_KEY,
           signature: { integrity: data.firma_integridad }
-        });
+        };
+
+        if (datosClienteWompi) {
+          opcionesCheckout.customerData = datosClienteWompi;
+        }
+
+        const checkout = new WidgetCheckout(opcionesCheckout);
 
         checkout.open((result) => {
           const tx = result?.transaction;
           if (!tx) return;
 
           if (tx.status === "APPROVED") {
+            const nombrePlan = nombreLimpioPlan(data.paquete_nombre);
+            const msgWa = encodeURIComponent(
+              `¡Hola Vicsan Tech! Acabo de pagar el plan ${nombrePlan} para mi negocio "${nombreNegocio || slugFinal}" (código: ${slugFinal}). Quedo atento a mi enlace de acceso y video tutorial.`
+            );
+            const botonWa = WHATSAPP_VICSAN !== "573143956205"
+              ? `<br><a class="btn-wa-ok" href="https://wa.me/${WHATSAPP_VICSAN}?text=${msgWa}" target="_blank" rel="noopener">Recibir mi acceso por WhatsApp →</a>`
+              : "";
+
             mostrarAlerta(
               "ok",
-              `¡Pago aprobado! Tu plan <strong>${nombreLimpioPlan(data.paquete_nombre)}</strong> se activó automáticamente por ${data.dias_duracion} días.<br>
+              `¡Pago aprobado! Tu plan <strong>${nombrePlan}</strong> quedó registrado por ${data.dias_duracion} días.<br>
+              Tu código de tienda es: <strong>${slugFinal}</strong>${botonWa}<br>
               <a class="volver" href="https://vicsanheaven-ctrl.github.io/vicsan-tech/">Explorar más herramientas de Vicsan Tech →</a>`
             );
           } else if (tx.status === "PENDING") {
